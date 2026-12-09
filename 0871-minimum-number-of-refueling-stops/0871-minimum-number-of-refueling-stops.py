@@ -5,8 +5,8 @@ class Solution:
         fuel=startFuel
         stops=0
 
-        for pos , gas in stations:
-            while fuel<pos:
+        for dis, gas in stations:
+            while fuel<dis:
                 if not heap:
                     return -1
                 fuel+=-heapq.heappop(heap)
@@ -14,7 +14,7 @@ class Solution:
             heapq.heappush(heap,-gas)
 
         while target>fuel:
-            if not heap :
+            if not heap:
                 return -1
             fuel+=-heapq.heappop(heap)
             stops+=1
