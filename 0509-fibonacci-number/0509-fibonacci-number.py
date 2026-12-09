@@ -6,3 +6,5 @@ class Solution:
             return 0
 
         return self.fib(n-1)+self.fib(n-2)
+    
+        
