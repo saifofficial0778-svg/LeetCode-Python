@@ -4,7 +4,7 @@ class Solution:
         courses.sort(key=lambda x: x[1])
         heap=[]
         total=0
-        for duration , lastDay in courses:
+        for duration, lastDay in courses:
             total+=duration
             heapq.heappush(heap,-duration)
 
@@ -12,3 +12,4 @@ class Solution:
                 longest=-heapq.heappop(heap)
                 total-=longest
         return len(heap)
+        
