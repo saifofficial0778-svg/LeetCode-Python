@@ -7,7 +7,7 @@ class Solution:
                 result.append(path.copy())
                 return 
 
-            for i in range(len(nums)):
+            for i in range(len(used)):
                 if not used[i]:
                     path.append(nums[i])
                     used[i]=True
@@ -16,6 +16,9 @@ class Solution:
 
                     path.pop()
                     used[i]=False
+
         used=[False]*len(nums)
         solve([],used)
         return result
+        
+                            
