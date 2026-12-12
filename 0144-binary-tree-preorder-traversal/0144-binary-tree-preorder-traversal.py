@@ -4,18 +4,17 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
-
 class Solution:
-    def preorderTraversal(self, root):
-        result = []
+    def preorderTraversal(self, root: TreeNode | None) -> list[int]:
+        result=[]
 
         def solve(node):
-            if node is None:
-                return
+            if not node:
+                return 
 
             result.append(node.val)
             solve(node.left)
             solve(node.right)
-
         solve(root)
         return result
+        
