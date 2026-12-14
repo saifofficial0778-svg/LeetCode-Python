@@ -8,11 +8,12 @@ class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
         result=[]
         def solve(node):
-            if node==None:
+            if not node:
                 return 
-
+            
             solve(node.left)
             result.append(node.val)
             solve(node.right)
         solve(root)
         return result
+        
