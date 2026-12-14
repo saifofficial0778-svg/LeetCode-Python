@@ -5,20 +5,22 @@
 #         self.left = left
 #         self.right = right
 from collections import deque
+
+
 class Solution:
     def levelOrderBottom(self, root: TreeNode | None) -> list[list[int]]:
-        result=[]
+        result = []
         if root is None:
-            return result 
-        q=deque()
+            return result
+        q = deque()
         q.append(root)
 
         while q:
-            size=len(q)
-            level=[]
+            size = len(q)
+            level = []
 
             for _ in range(size):
-                node=q.popleft()
+                node = q.popleft()
                 level.append(node.val)
                 if node.left is not None:
                     q.append(node.left)
@@ -27,7 +29,3 @@ class Solution:
             result.append(level)
         result.reverse()
         return result
-
-
-    
-        
