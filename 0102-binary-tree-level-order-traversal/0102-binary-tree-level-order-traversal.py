@@ -11,21 +11,20 @@ class Solution:
         if root is None:
             return result
 
-        d=deque()
-        d.append(root)
+        q=deque()
+        q.append(root)
 
-        while d:
-            size=len(d)
+        while q:
+            size=len(q)
             level=[]
 
             for _ in range(size):
-                e=d.popleft()
-                level.append(e.val)
-                if e.left is not None:
-                    d.append(e.left)
-                if e.right is not None:
-                    d.append(e.right)
-
+                node=q.popleft()
+                level.append(node.val)
+                if node.left is not None:
+                    q.append(node.left)
+                if node.right is not None:
+                    q.append(node.right)
             result.append(level)
         return result
         
