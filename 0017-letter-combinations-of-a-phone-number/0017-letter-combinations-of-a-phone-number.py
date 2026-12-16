@@ -3,7 +3,7 @@ class Solution:
         result=[]
         if not digits:
             return result
-
+        
         mapping = {
             "2": "abc",
             "3": "def",
@@ -19,11 +19,9 @@ class Solution:
             if len(path)==len(digits):
                 result.append(path)
                 return 
-            
             letters=mapping[digits[i]]
 
             for ch in letters:
                 solve(i+1,path+ch)
-        
         solve(0,"")
         return result
