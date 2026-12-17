@@ -7,7 +7,7 @@ class Solution:
                 result.append(path.copy())
                 return 
             
-            for i in range(len(used)):
+            for i in range(len(nums)):
                 if not used[i]:
                     path.append(nums[i])
                     used[i]=True
