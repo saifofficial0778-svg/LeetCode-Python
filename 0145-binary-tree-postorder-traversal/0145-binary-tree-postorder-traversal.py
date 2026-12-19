@@ -10,7 +10,7 @@ class Solution:
 
         def solve(node):
             if node is None:
-                return result
+                return 
             
             solve(node.left)
             solve(node.right)
