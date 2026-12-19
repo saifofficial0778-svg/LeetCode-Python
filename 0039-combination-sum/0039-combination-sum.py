@@ -3,20 +3,16 @@ class Solution:
         result=[]
 
         def solve(i,path,total):
-            if total==target:
+            if target==total:
                 result.append(path.copy())
-                return
+                return 
             if total>target or i==len(candidates):
-                return
-
+                return 
+            
             path.append(candidates[i])
             solve(i,path,total+candidates[i])
             path.pop()
             solve(i+1,path,total)
-
         solve(0,[],0)
         return result
-
-
-            
         
