@@ -7,13 +7,15 @@
 class Solution:
     def postorderTraversal(self, root: TreeNode | None) -> list[int]:
         result=[]
-        
+
         def solve(node):
             if node is None:
-                return
-
+                return result
+            
             solve(node.left)
             solve(node.right)
             result.append(node.val)
         solve(root)
         return result
+            
+        
