@@ -7,10 +7,6 @@ class Solution:
 
             if nums[mid]==target:
                 return mid
-            if nums[mid]==nums[low]==nums[high]:
-                low+=1
-                high-=1
-                continue
             
             if nums[mid]<=nums[high]:
                 if nums[mid]<target<=nums[high]:
