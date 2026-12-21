@@ -9,27 +9,31 @@ class Solution:
     def isSubtree(self, root: TreeNode | None, subRoot: TreeNode | None) -> bool:
         if subRoot is None:
             return True
+
         if root is None:
             return False
 
         def isSameTree(root,subRoot):
-            q=deque()
-            q.append((root,subRoot))
-            while q:
-                node_left,node_right=q.popleft()
-                if node_left is None and node_right is None:
+            d=deque()
+            d.append((root,subRoot))
+
+            while d:
+                tree_left,tree_right=d.popleft()
+                if tree_left is None and tree_right is None:
                     continue
-                if node_left is None or node_right is None:
+                if tree_left is None or tree_right is None:
                     return False
-                if node_left.val!=node_right.val:
+                if tree_left.val!=tree_right.val:
                     return False
-                q.append((node_left.left,node_right.left))
-                q.append((node_left.right,node_right.right))
+                d.append((tree_left.left,tree_right.left))
+                d.append((tree_left.right,tree_right.right))
+
             return True
-        return(
+
+        return (
             isSameTree(root, subRoot) or
             self.isSubtree(root.left, subRoot) or
             self.isSubtree(root.right, subRoot)
         )
+
             
-        
