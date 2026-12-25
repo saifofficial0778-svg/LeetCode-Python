@@ -9,9 +9,8 @@ class Solution:
         result=[]
 
         def solve(node):
-            if not node:
+            if node is None:
                 return 
-
             result.append(node.val)
             solve(node.left)
             solve(node.right)
