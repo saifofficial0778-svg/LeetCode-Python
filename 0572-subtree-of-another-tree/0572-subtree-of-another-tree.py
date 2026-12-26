@@ -9,10 +9,9 @@ class Solution:
     def isSubtree(self, root: TreeNode | None, subRoot: TreeNode | None) -> bool:
         if subRoot is None:
             return True
-
         if root is None:
             return False
-
+        
         def isSameTree(root,subRoot):
             d=deque()
             d.append((root,subRoot))
@@ -29,11 +28,9 @@ class Solution:
                 d.append((tree_left.right,tree_right.right))
 
             return True
-
-        return (
-            isSameTree(root, subRoot) or
-            self.isSubtree(root.left, subRoot) or
-            self.isSubtree(root.right, subRoot)
+        return(
+            isSameTree(root,subRoot) or
+            self.isSubtree(root.left,subRoot) or
+            self.isSubtree(root.right,subRoot)
         )
-
-            
+        
