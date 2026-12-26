@@ -9,13 +9,11 @@ class Solution:
     def isSymmetric(self, root: TreeNode | None) -> bool:
         if root is None:
             return True
-
         q=deque()
         q.append((root.left,root.right))
 
         while q:
             node_left,node_right=q.popleft()
-            
             if node_left is None and node_right is None:
                 continue
             if node_left is None or node_right is None:
@@ -25,4 +23,3 @@ class Solution:
             q.append((node_left.left,node_right.right))
             q.append((node_left.right,node_right.left))
         return True
-        
