@@ -10,7 +10,6 @@ class Solution:
         result=[]
         if root is None:
             return result
-
         q=deque()
         q.append(root)
 
@@ -27,3 +26,5 @@ class Solution:
                     q.append(node.right)
             result.append(level)
         return result
+
+        
