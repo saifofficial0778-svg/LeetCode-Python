@@ -7,15 +7,16 @@
 from collections import deque
 class Solution:
     def invertTree(self, root: TreeNode | None) -> TreeNode | None:
-        if root is None:
+        if not root:
             return None
         q=deque()
         q.append(root)
+
         while q:
             node=q.popleft()
             node.left,node.right=node.right,node.left
             if node.left:
                 q.append(node.left)
             if node.right:
-                q.append(node.right)    
+                q.append(node.right)
         return root
