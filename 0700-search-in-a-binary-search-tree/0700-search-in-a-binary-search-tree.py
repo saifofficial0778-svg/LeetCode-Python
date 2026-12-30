@@ -10,7 +10,9 @@ class Solution:
             return None
         if root.val==val:
             return root
-        if val<root.val:
+        if root.val>val:
             return self.searchBST(root.left,val)
-        if val>root.val:
+        if root.val<val:
             return self.searchBST(root.right,val)
+
+        
